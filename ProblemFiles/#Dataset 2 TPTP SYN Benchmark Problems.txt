@@ -1,0 +1,127 @@
+#Dataset 2: TPTP SYN Benchmark Problems# Source: TPTP Problem Library (Sutcliffe 2017)
+# Original problems from Smullyan (1968), First-Order Logic
+# Format: TPTP_ID | Converted Formula
+
+SYN923+1 - (forall x. P(x) | forall x. Q(x)) -> forall x. (P(x) | Q(x))
+SYN073+1 - (forall x. (F(a, x) | forall y. F(x, y))) -> exists x. forall y. F(x, y) | UNPROVABLE by both
+SYN918+1 | ((forall x. (((F(x) & G(x)) -> H(x)) -> exists y. (F(y) & ~G(y)))) & ((forall w. (F(w) -> G(w))) | (forall z. (F(z) -> H(z))))) -> ((forall r. ((F(r) & H(r)) -> G(r))) -> exists v. (F(v) & (G(v) & ~H(v)))) | UNPROVABLE by both
+SYN920+1 | (((forall x. ((F(x) & G(x)) -> H(x))) -> exists x. (F(x) & ~G(x))) & ((forall w. (F(w) -> G(w))) | (forall z. (F(z) -> H(z))))) -> ((forall r. ((F(r) & H(r)) -> G(r))) -> exists v. (F(v) & (G(v) & ~H(v)))) | UNPROVABLE by both
+SYN921+1 | exists x. forall y. ((P(y) -> Q(x)) -> (P(x) -> Q(x))) | UNPROVABLE by both
+##Ai Generated data based on TPTP problems
+(P -> Q) -> (~Q -> ~P)
+~~P -> P
+(P & Q) -> P
+(P & Q) -> Q
+P -> (P | Q)
+Q -> (P | Q)
+(P -> Q) -> ((P -> ~Q) -> ~P)
+((P -> Q) & (P -> R)) -> (P -> (Q & R))
+((P | Q) & ((P -> R) & (Q -> R))) -> R
+forall x. P(x) -> exists x. P(x)
+(forall x. (P(x) -> Q(x))) -> ((forall x. P(x)) -> (forall x. Q(x)))
+(forall x. P(x)) -> ~(exists x. ~P(x))
+~(exists x. ~P(x)) -> (forall x. P(x))
+exists x. (P(x) -> forall y. P(y))
+(forall x. (P(x) & Q(x))) -> (forall x. P(x))
+(forall x. P(x)) -> (forall x. (P(x) | Q(x)))
+(exists x. (P(x) | Q(x))) -> ((exists x. P(x)) | (exists x. Q(x)))
+((exists x. P(x)) | (exists x. Q(x))) -> (exists x. (P(x) | Q(x)))
+(forall x. (P(x) -> Q(x))) -> ((exists x. P(x)) -> (exists x. Q(x)))
+~(exists x. P(x)) -> (forall x. ~P(x))
+(forall x. ~P(x)) -> ~(exists x. P(x))
+(exists x. ~P(x)) -> ~(forall x. P(x))
+~(forall x. P(x)) -> (exists x. ~P(x))
+(forall x. (P(x) -> Q(x))) -> (~(exists x. Q(x)) -> ~(exists x. P(x)))
+((forall x. P(x)) & (forall x. Q(x))) -> (forall x. (P(x) & Q(x)))
+1. (forall x. (P(x) -> exists y. Q(x,y))) -> ((forall x. P(x)) -> exists y. exists x. Q(x,y))
+
+2. (forall x. (P(x) -> Q(x))) & (exists x. P(x)) -> exists x. Q(x)
+
+3. (forall x. (P(x) -> Q(x))) -> ((exists x. ~Q(x)) -> (exists x. ~P(x)))
+
+4. (forall x. exists y. R(x,y)) -> (exists y. forall x. R(x,y) | exists x. forall y. R(x,y))
+
+5. (forall x. (P(x) -> exists y. Q(y))) -> ((exists x. P(x)) -> exists y. Q(y))
+
+6. (forall x. (P(x) -> Q(x))) -> ((forall x. (Q(x) -> R(x))) -> (forall x. (P(x) -> R(x))))
+
+7. (exists x. forall y. R(x,y)) -> (forall y. exists x. R(x,y))
+
+8. (forall x. exists y. R(x,y)) -> ~(forall x. forall y. ~R(x,y))
+
+9. (forall x. (P(x) -> exists y. Q(x,y))) -> ~(forall x. forall y. (P(x) -> ~Q(x,y)))
+
+10. (forall x. (P(x) & Q(x) -> R(x))) -> ((forall x. P(x)) -> ((forall x. Q(x)) -> (forall x. R(x))))
+
+11. (exists x. (P(x) & forall y. (P(y) -> y = x))) -> (exists x. P(x))
+
+12. (forall x. exists y. (P(x) -> Q(y))) -> ((exists x. P(x)) -> exists y. Q(y))
+
+13. (forall x. (P(x) -> Q(x))) -> ((exists x. (P(x) & R(x))) -> (exists x. (Q(x) & R(x))))
+
+14. (forall x. exists y. R(x,y)) -> ((forall y. exists x. ~R(x,y)) -> False)
+
+15. (forall x. (P(x) -> exists y. (Q(y) & R(x,y)))) -> ((exists x. P(x)) -> exists y. Q(y))
+
+16. (forall x. (P(x) -> Q(x))) -> ((exists x. (P(x) & ~Q(x))) -> False)
+
+17. (exists x. forall y. (P(y) -> Q(x))) -> ((exists y. P(y)) -> exists x. Q(x))
+
+18. (forall x. exists y. (P(x) -> Q(y))) -> ((forall x. P(x)) -> exists y. Q(y))
+
+19. (forall x. (P(x) -> Q(x))) & (forall x. (Q(x) -> R(x))) -> (exists x. P(x) -> exists x. R(x))
+
+20. (forall x. (P(x) -> exists y. R(x,y))) -> ((exists x. P(x)) -> exists y. exists x. R(x,y))
+
+21. (forall x. exists y. R(x,y)) -> (exists y. exists x. R(x,y))
+
+22. (exists x. forall y. (R(x,y) -> S(y))) -> (forall y. (exists x. R(x,y) -> S(y)))
+
+23. (forall x. (P(x) -> Q(x))) -> ((forall x. (~Q(x))) -> (forall x. ~P(x)))
+
+24. (forall x. exists y. R(x,y)) -> ~(exists x. forall y. ~R(x,y))
+
+25. (forall x. (P(x) -> exists y. Q(y))) -> ((forall x. P(x)) -> exists y. Q(y))
+
+26. (exists x. forall y. (P(y) -> Q(x))) -> ((forall y. P(y)) -> exists x. Q(x))
+
+27. (forall x. (P(x) -> Q(x))) -> ((exists x. P(x)) -> (exists x. Q(x)))
+
+28. (forall x. exists y. (R(x,y) & S(y))) -> (exists y. S(y))
+
+29. (forall x. (P(x) -> exists y. Q(y))) -> ~(forall x. (P(x) & forall y. ~Q(y)))
+
+30. (forall x. (P(x) -> exists y. R(x,y))) -> ((forall x. P(x)) -> forall x. exists y. R(x,y))
+
+31. (forall x. (P(x) -> Q(x))) & (exists x. P(x)) -> exists x. Q(x)
+
+32. (forall x. exists y. (P(x) -> Q(y))) -> ((exists x. P(x)) -> exists y. Q(y))
+
+33. (exists x. forall y. R(x,y)) -> ~(forall x. exists y. ~R(x,y))
+
+34. (forall x. (P(x) -> Q(x))) -> ((exists x. (P(x) & R(x))) -> (exists x. (Q(x) & R(x))))
+
+35. (forall x. exists y. R(x,y)) -> ~(forall y. exists x. ~R(x,y) & exists x. R(x,y))
+
+36. (forall x. (P(x) -> exists y. Q(y))) -> ((exists x. P(x)) -> exists y. Q(y))
+
+37. (forall x. (P(x) -> Q(x))) -> ((exists x. ~Q(x)) -> (exists x. ~P(x)))
+
+38. (exists x. forall y. (P(y) -> Q(x))) -> ((exists y. P(y)) -> exists x. Q(x))
+
+39. (forall x. exists y. (R(x,y) & S(y))) -> (exists y. S(y))
+
+40. (forall x. (P(x) -> exists y. Q(y))) -> ~(forall x. (P(x) & forall y. ~Q(y)))
+
+41. (forall x. exists y. R(x,y)) -> ~(exists x. forall y. ~R(x,y))
+
+42. (exists x. forall y. (R(x,y) -> S(y))) -> (forall y. (exists x. R(x,y) -> S(y)))
+
+(forall x. (P(x) -> Q(x))) -> ((exists x. P(x)) -> (exists x. Q(x)))
+(forall x. exists y. (P(x) -> Q(y))) -> ((forall x. P(x)) -> exists y. Q(y))
+(exists x. forall y. R(x,y)) -> (forall y. exists x. R(x,y))
+(forall x. exists y. R(x,y)) -> ~(forall x. forall y. ~R(x,y))
+(forall x. (P(x) -> exists y. Q(y))) -> ((exists x. P(x)) -> exists y. Q(y))
+(forall x. (P(x) -> Q(x))) -> ((exists x. ~Q(x)) -> (exists x. ~P(x)))
+(exists x. forall y. (P(y) -> Q(x))) -> ((exists y. P(y)) -> exists x. Q(x))
+(forall x. exists y. (R(x,y) & S(y))) -> (exists y. S(y))
